@@ -133,7 +133,7 @@ export default function HomePage() {
                 🏆 Competitions
               </h3>
               <p className="text-gray-600">
-                Participate in weekly contests and climb the leaderboard
+                Participate in weekly contests and climb the leaderboards
               </p>
             </div>
             
