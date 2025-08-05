@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { oauthUrls } from '@/lib/api';
 import { Github, Chrome, Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function HomePage() {
   const { isAuthenticated, user, loading } = useAuth();
@@ -80,10 +81,13 @@ export default function HomePage() {
             <div className="bg-white rounded-lg shadow-xl p-8 max-w-md mx-auto">
               <div className="flex items-center justify-center mb-6">
                 {user?.avatarUrl && (
-                  <img
+                  <Image
                     src={user.avatarUrl}
                     alt={user.name}
-                    className="w-16 h-16 rounded-full mr-4"
+                    width={64}
+                    height={64}
+                    className="rounded-full mr-4"
+                    priority
                   />
                 )}
                 <div className="text-left">
@@ -133,7 +137,7 @@ export default function HomePage() {
                 🏆 Competitions
               </h3>
               <p className="text-gray-600">
-                Participate in weekly contests and climb the leaderboards
+                Participate in weekly contests and climb the leaderboard
               </p>
             </div>
             

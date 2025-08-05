@@ -8,6 +8,12 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { store } from '@/store';
 import { useState } from 'react';
 
+interface QueryError {
+  response?: {
+    status?: number;
+  };
+}
+
 export function Providers({ children }: { children: React.ReactNode }) {
   // Create QueryClient instance (only once per app)
   const [queryClient] = useState(
@@ -17,9 +23,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
           queries: {
             staleTime: 60 * 1000, // 1 minute
             gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
-            retry: (failureCount, error: any) => {
+            retry: (failureCount, error: unknown) => {
+              const queryError = error as QueryError;
               // Don't retry on 401/403 errors
-              if (error?.response?.status === 401 || error?.response?.status === 403) {
+              if (queryError?.response?.status === 401 || queryError?.response?.status === 403) {
                 return false;
               }
               return failureCount < 3;

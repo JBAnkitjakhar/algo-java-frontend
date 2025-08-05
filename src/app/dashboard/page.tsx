@@ -18,6 +18,7 @@ import {
   AlertCircle 
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function DashboardPage() {
   const { user, logout, isAuthenticated, loading } = useAuth();
@@ -73,9 +74,10 @@ export default function DashboardPage() {
             
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-3">
-                <img
+                <Image
                   src={user.avatarUrl}
                   alt={user.name}
+                  width={64}
                   className="w-8 h-8 rounded-full"
                 />
                 <span className="text-sm font-medium text-gray-700">
@@ -114,7 +116,7 @@ export default function DashboardPage() {
             {dashboardData?.data?.welcomeMessage || `Welcome back, ${user.name}!`}
           </h2>
           <p className="text-gray-600">
-            Ready to solve some algorithms? Here's your progress overview.
+            Ready to solve some algorithms? Heres your progress overview.
           </p>
         </div>
 
@@ -175,7 +177,7 @@ export default function DashboardPage() {
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                   <div className="flex-1">
                     <p className="text-sm font-medium text-gray-900">
-                      Solved "Two Sum" problem
+                      Solved problem
                     </p>
                     <p className="text-xs text-gray-500">2 hours ago</p>
                   </div>
@@ -185,7 +187,7 @@ export default function DashboardPage() {
                   <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                   <div className="flex-1">
                     <p className="text-sm font-medium text-gray-900">
-                      Started "Binary Search" topic
+                      Started topic
                     </p>
                     <p className="text-xs text-gray-500">1 day ago</p>
                   </div>
@@ -195,7 +197,7 @@ export default function DashboardPage() {
                   <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
                   <div className="flex-1">
                     <p className="text-sm font-medium text-gray-900">
-                      Completed "Arrays" challenge
+                      Completed challenge
                     </p>
                     <p className="text-xs text-gray-500">3 days ago</p>
                   </div>

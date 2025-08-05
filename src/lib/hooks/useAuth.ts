@@ -22,8 +22,8 @@ export const useAuth = () => {
     try {
       await dispatch(loginWithToken(email)).unwrap();
       return { success: true };
-    } catch (error: any) {
-      return { success: false, error };
+    } catch (error: unknown) {
+      return { success: false, error: error as string };
     }
   };
 
@@ -32,7 +32,7 @@ export const useAuth = () => {
       await dispatch(logout()).unwrap();
       // Redirect to home page
       window.location.href = '/';
-    } catch (error) {
+    } catch {
       // Even if logout fails, redirect to home
       window.location.href = '/';
     }

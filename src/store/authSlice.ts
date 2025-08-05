@@ -4,6 +4,15 @@ import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { AuthState, User, TokenResponse } from '@/types/auth';
 import { authApi, tokenManager } from '@/lib/api';
 
+interface ApiError {
+  response?: {
+    data?: {
+      message?: string;
+    };
+  };
+  message?: string;
+}
+
 // Initial state
 const initialState: AuthState = {
   isAuthenticated: false,
@@ -27,8 +36,9 @@ export const loginWithToken = createAsyncThunk(
       tokenManager.setUser(tokenData.user);
       
       return tokenData;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Login failed');
+    } catch (error: unknown) {
+      const apiError = error as ApiError;
+      return rejectWithValue(apiError.response?.data?.message || 'Login failed');
     }
   }
 );
@@ -39,15 +49,16 @@ export const getCurrentUser = createAsyncThunk(
     try {
       const response = await authApi.getCurrentUser();
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to get user info');
+    } catch (error: unknown) {
+      const apiError = error as ApiError;
+      return rejectWithValue(apiError.response?.data?.message || 'Failed to get user info');
     }
   }
 );
 
 export const refreshAccessToken = createAsyncThunk(
   'auth/refreshAccessToken',
-  async (_, { getState, rejectWithValue }) => {
+  async (_, { rejectWithValue }) => {
     try {
       const refreshToken = tokenManager.getRefreshToken();
       if (!refreshToken) {
@@ -61,20 +72,21 @@ export const refreshAccessToken = createAsyncThunk(
       tokenManager.setTokens(accessToken, refreshToken);
       
       return { accessToken };
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || 'Token refresh failed');
+    } catch (error: unknown) {
+      const apiError = error as ApiError;
+      return rejectWithValue(apiError.response?.data?.message || 'Token refresh failed');
     }
   }
 );
 
 export const logout = createAsyncThunk(
   'auth/logout',
-  async (_, { rejectWithValue }) => {
+  async () => {
     try {
       await authApi.logout();
       tokenManager.clearTokens();
       return null;
-    } catch (error: any) {
+    } catch {
       // Even if backend logout fails, clear local tokens
       tokenManager.clearTokens();
       return null;

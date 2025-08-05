@@ -23,6 +23,7 @@ import {
   Chrome
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function ProfilePage() {
   const { user, isAuthenticated } = useAuth();
@@ -123,9 +124,10 @@ export default function ProfilePage() {
           <div className="px-6 py-8 border-b">
             <div className="flex items-center space-x-6">
               <div className="relative">
-                <img
+                <Image
                   src={currentUser.avatarUrl}
                   alt={currentUser.name}
+                  width={64}
                   className="w-24 h-24 rounded-full border-4 border-white shadow-lg"
                 />
                 <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg">

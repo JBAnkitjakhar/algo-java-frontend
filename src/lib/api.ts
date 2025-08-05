@@ -1,11 +1,15 @@
 // src/lib/api.ts
 
 import axios, { AxiosResponse } from 'axios';
-import { TokenResponse, UserInfoResponse, DashboardResponse, ApiResponse } from '@/types/auth';
+import { TokenResponse, UserInfoResponse, DashboardResponse, ApiResponse, User } from '@/types/auth';
+
+// Get API URL from environment variables
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api';
+const BACKEND_BASE_URL = process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:8080';
 
 // Create axios instance with base configuration
 const api = axios.create({
-  baseURL: 'http://localhost:8080/api',
+  baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
@@ -37,12 +41,12 @@ export const tokenManager = {
     localStorage.removeItem('user');
   },
   
-  setUser: (user: any): void => {
+  setUser: (user: User): void => {
     if (typeof window === 'undefined') return;
     localStorage.setItem('user', JSON.stringify(user));
   },
   
-  getUser: (): any | null => {
+  getUser: (): User | null => {
     if (typeof window === 'undefined') return null;
     const user = localStorage.getItem('user');
     return user ? JSON.parse(user) : null;
@@ -139,8 +143,8 @@ export const protectedApi = {
 
 // OAuth URLs for backend
 export const oauthUrls = {
-  google: 'http://localhost:8080/oauth2/authorization/google',
-  github: 'http://localhost:8080/oauth2/authorization/github',
+  google: `${BACKEND_BASE_URL}/oauth2/authorization/google`,
+  github: `${BACKEND_BASE_URL}/oauth2/authorization/github`,
 };
 
 export default api;
